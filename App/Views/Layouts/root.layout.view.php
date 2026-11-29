@@ -11,6 +11,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Storylib</title>
     <link rel="stylesheet" href="<?= $link->asset('css/styles.css') ?>">
+    <script src="<?= $link->asset('js/app.js') ?>" defer></script>
 </head>
 
 <body>

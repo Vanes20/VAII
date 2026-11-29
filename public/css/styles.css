@@ -633,3 +633,25 @@ select {
 .chapter-table .card-actions {
     margin-top: 0;
 }
+
+/* STORY FILTER */
+
+.library-toolbar input[type="search"] {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.library-toolbar button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    background: #eee;
+    cursor: pointer;
+}
+
+#story-counter {
+    margin-left: auto;
+    font-size: 13px;
+    color: #777;
+}

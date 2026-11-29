@@ -17,25 +17,38 @@
             </div>
         </div>
 
-        <section class="library-toolbar">
-            <label for="story-filter">Show:</label>
-            <select id="story-filter">
-                <option>All stories</option>
-                <option>Published</option>
-                <option>Drafts</option>
-            </select>
+                <section class="library-toolbar">
+                    <label for="story-search">Search:</label>
+                    <input type="search" id="story-search" placeholder="Title or description...">
 
-            <label for="sort">Sort by:</label>
-            <select id="sort">
-                <option>Recently updated</option>
-                <option>Title</option>
-            </select>
-        </section>
+                    <label for="story-filter">Show:</label>
+                    <select id="story-filter">
+                        <option value="all">All stories</option>
+                        <option value="published">Published</option>
+                        <option value="draft">Drafts</option>
+                    </select>
+
+                    <label for="sort">Sort by:</label>
+                    <select id="sort">
+                        <option value="newest">Newest first</option>
+                        <option value="oldest">Oldest first</option>
+                        <option value="title">Title (A–Z)</option>
+                    </select>
+
+                    <button type="button" id="filter-reset">Reset</button>
+                    <span id="story-counter"></span>
+                </section>
+
+                <p id="story-empty" hidden>No stories match your filters.</p>
 
         <section class="owned-stories">
 
             <?php foreach ($stories as $story) : ?>
-                <article class="owned-card">
+                <article class="owned-card"
+                         data-id="<?= $story->getId() ?>"
+                         data-status="<?= e($story->getStatus()) ?>"
+                         data-title="<?= e($story->getTitle()) ?>"
+                         data-description="<?= e($story->getDescription()) ?>">
 
                     <div class="cover"></div>
 
@@ -64,7 +77,8 @@
                                 Chapters
                             </a>
 
-                            <form method="post" action="<?= $link->url('story.delete') ?>">
+                            <form method="post" action="<?= $link->url('story.delete') ?>"
+                                  data-confirm="Delete this story and all its chapters?">
                                 <input type="hidden" name="id" value="<?= $story->getId() ?>">
                                 <button type="submit" class="btn-secondary">Delete</button>
                             </form>
